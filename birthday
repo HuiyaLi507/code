@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐祝福 - LHY</title>
+    <style>
+        /* 设置页面基础样式 */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8e8ff; /* 柔和的紫色背景 */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* 隐藏溢出的装饰元素 */
+            position: relative; /* 用于定位装饰元素 */
+        }
+
+        
+        /* 添加背景渐变效果 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #f8e8ff 0%, #e6f7ff 100%);
+            z-index: -1; /* 确保渐变在最底层 */
+        }
+
+        
+        /* 添加彩带装饰 */
+        .ribbon {
+            position: absolute;
+            width: 200px;
+            height: 20px;
+            background-color: #f95549fe;
+            border-radius: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        
+        .ribbon:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        
+        .ribbon:nth-child(2) {
+            top: 30%;
+            right: 15%;
+            animation-delay: 0.5s;
+            background-color: #33c6f7;
+        }
+
+        
+        .ribbon:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 1s;
+            background-color: #ffd166;
+        }
+
+        
+        .ribbon:nth-child(4) {
+            bottom: 40%;
+            right: 10%;
+            animation-delay: 1.5s;
+            background-color: #63f7c2;
+        }
+
+        
+        /* 彩带飘动动画 */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        
+        /* 添加礼物装饰 */
+        .gift {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #ffd166;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: white;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        
+        .gift:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        
+        .gift:nth-child(2) {
+            top: 60%;
+            right: 20%;
+            animation-delay: 0.5s;
+            background-color: #4ecef7;
+        }
+
+        
+        .gift:nth-child(3) {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: 1s;
+            background-color: #ff6b6b;
+        }
+
+        
+        /* 礼物弹跳动画 */
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        
+        /* 添加生日蜡烛装饰 */
+        .candle {
+            position: absolute;
+            width: 6px;
+            height: 30px;
+            background-color: #ff9e00;
+            border-radius: 5px;
+        }
+
+        
+        .candle::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background-color: #ffff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffff00;
+            animation: flicker 1.5s ease-in-out infinite;
+        }
+
+        
+        .candle:nth-child(1) {
+            top: 15%;
+            left: 30%;
+            animation-delay: 0s;
+        }
+
+        
+        .candle:nth-child(2) {
+            top: 25%;
+            right: 25%;
+            animation-delay: 0.2s;
+        }
+
+        
+        .candle:nth-child(3) {
+            bottom: 20%;
+            left: 40%;
+            animation-delay: 0.5s;
+        }
+
+        
+        .candle:nth-child(4) {
+            bottom: 35%;
+            right: 30%;
+            animation-delay: 0.7s;
+        }
+
+        
+        /* 蜡烛火焰闪烁动画 */
+        @keyframes flicker {
+            0% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        
+        /* 添加礼花装饰 */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px 5px currentColor;
+            animation: explode 2s ease-out infinite;
+        }
+
+        
+        .firework:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            color: #ff6b6b;
+            animation-delay: 0s;
+        }
+
+        
+        .firework:nth-child(2) {
+            top: 20%;
+            right: 30%;
+            color: #4ecef7;
+            animation-delay: 0.5s;
+        }
+
+        
+        .firework:nth-child(3) {
+            bottom: 15%;
+            left: 25%;
+            color: #ffd166;
+            animation-delay: 1s;
+        }
+
+        
+        .firework:nth-child(4) {
+            bottom: 25%;
+            right: 20%;
+            color: #63f7c2;
+            animation-delay: 1.5s;
+        }
+
+        
+        /* 礼花爆炸动画 */
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        
+        /* 设置容器样式 */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            z-index: 1; /* 确保内容在装饰元素之上 */
+        }
+
+        
+        /* 设置卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px auto;
+            transform: scale(0); /* 初始时卡片缩小 */
+            animation: popIn 0.5s ease forwards; /* 使用动画让卡片弹出 */
+            position: relative;
+            overflow: hidden; /* 隐藏溢出的内容 */
+        }
+
+        
+        /* 卡片弹出动画 */
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        
+        /* 设置标题样式 */
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        
+        /* 设置祝福语样式 */
+        .message {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            transition: all 0.5s ease;
+        }
+
+        
+        /* 设置签名样式 */
+        .signature {
+            font-style: italic;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        
+        /* 添加生日蛋糕装饰 */
+        .cake {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            background-color: #ffd166;
+            border-radius: 5px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        
+        .cake::before {
+            content: ''; /* 使用蛋糕 emoji */
+            font-size: 120px;
+            position: absolute;
+            z-index: 2;
+        }
+
+        
+        .cake::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background-color: #ff6b6b;
+            bottom: 0;
+            z-index: 3;
+        }
+
+        
+        /* 添加按钮样式 */
+        .btn {
+            padding: 10px 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        
+        .btn:hover {
+            background-color: #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <!-- 彩带装饰 -->
+    <div class="ribbon"></div>
+    <div class="ribbon"></div>
+    <div class="ribbon"></div>
+    <div class="ribbon"></div>
+
+    
+    <!-- 礼物装饰 -->
+    <div class="gift"></div>
+    <div class="gift"></div>
+    <div class="gift"></div>
+
+    
+    <!-- 生日蜡烛装饰 -->
+    <div class="candle"></div>
+    <div class="candle"></div>
+    <div class="candle"></div>
+    <div class="candle"></div>
+
+    
+    <!-- 礼花装饰 -->
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+
+    
+    <div class="container">
+        <h1>生日快乐！</h1>
+        <div class="cake"></div>
+        <div class="card">
+            <div class="message">祝你生日快乐，幸福永远！你一直都是个阳光开朗的男孩呀~</div>
+            <div class="signature">来自LHY>
+        </div>
+        <button class="btn" onclick="changeMessage()">切换祝福语</button>
+    </div>
+
+    
+    <script>
+        // 定义祝福语数组
+        const messages = [
+            "19生日快乐! 愿你以后烦恼少少，幸福多多。",
+            "祝你19生日快乐, 减肥成功哦!",
+            "生日快乐呀崔同学! 祝你所行皆坦途，所愿皆成真。",
+            "祝你生日快乐, 很高兴有你这么好的朋友~",
+            "最后, 我们一直在! "
+        ];
+
+        
+        // 获取祝福语元素
+        const messageElement = document.querySelector('.message');
+
+        
+        // 切换祝福语的函数
+        function changeMessage() {
+            // 随机选择一个祝福语
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            // 更新祝福语内容
+            messageElement.textContent = randomMessage;
+        }
+
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 每隔 3 秒自动切换祝福语
+            setInterval(changeMessage, 2000);
+            // 初始调用一次，确保页面加载时显示一个祝福语
+            changeMessage();
+
+            
+            // 输出调试信息
+            console.log('生日快乐! - 来自LHY');
+        });
+    </script>
+</body>
+</html>
