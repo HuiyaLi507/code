@@ -1,0 +1,33 @@
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+}
+.empty-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.msg-card {
+  background: rgba(6, 15, 32, 0.5);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+.msg-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+.msg-from {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #53d0ff;
+}
+.msg-time {
+  font-size: 22rpx;
+  color: #7a94b8;
+}
+.msg-body {
+  font-size: 28rpx;
+  line-height: 1.6;
+}

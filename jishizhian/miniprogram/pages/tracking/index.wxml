@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">处置跟踪</view>
+    <view class="muted" style="margin-bottom:20rpx">跟踪事件处置进展与处理结果</view>
+
+    <view wx:for="{{tracks}}" wx:key="time" style="background:rgba(6,15,32,0.7);border-radius:16rpx;padding:20rpx;margin-bottom:16rpx;border:1rpx solid rgba(74,192,255,0.1)">
+      <view style="display:flex;justify-content:space-between;align-items:center">
+        <view style="font-weight:600">{{item.title}}</view>
+        <view style="color:{{item.color}};font-size:24rpx;padding:4rpx 14rpx;border-radius:999rpx;background:{{item.color}}15;font-weight:500">{{item.level}} · {{item.status}}</view>
+      </view>
+      <view class="muted" style="margin:10rpx 0 8rpx">{{item.time}}</view>
+      <view style="display:flex;flex-wrap:wrap;gap:8rpx;margin-top:8rpx">
+        <text wx:for="{{item.actions}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

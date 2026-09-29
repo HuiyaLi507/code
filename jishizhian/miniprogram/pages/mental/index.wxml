@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="notify-card section">
+    <view class="section-title">心理状态监测</view>
+    <view class="muted">实时追踪学生心理状态变化，提供干预建议</view>
+  </view>
+
+  <view class="panel section">
+    <view class="filter-row">
+      <view class="filter-label">选择学生</view>
+      <picker mode="selector" range="{{studentNames}}" value="{{selectedStudentIndex}}" bindchange="onStudentChange">
+        <view class="picker">{{studentNames[selectedStudentIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="filter-row">
+      <view class="filter-label">时间维度</view>
+      <view class="time-tabs">
+        <view class="time-tab {{timeDimension === '日' ? 'active' : ''}}" bindtap="changeTimeDimension" data-value="日">日</view>
+        <view class="time-tab {{timeDimension === '周' ? 'active' : ''}}" bindtap="changeTimeDimension" data-value="周">周</view>
+        <view class="time-tab {{timeDimension === '月' ? 'active' : ''}}" bindtap="changeTimeDimension" data-value="月">月</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel section chart-section">
+    <view class="section-title small">心理状态趋势</view>
+    <canvas id="mentalChart" type="2d" style="width:690rpx;height:350rpx;border-radius:16rpx;"></canvas>
+  </view>
+
+  <view class="list-card section">
+    <view class="section-title small">心理状态记录</view>
+    <view class="mental-item" wx:for="{{displayRecords}}" wx:key="time">
+      <view class="mental-header">
+        <view class="mental-time">{{item.time}}</view>
+        <view class="mental-level {{item.levelClass}}">{{item.level}}</view>
+      </view>
+      <view class="mental-desc">{{item.emotion}} · {{item.desc}}</view>
+      <view class="mental-suggestion" wx:if="{{item.suggestion}}">
+        <text class="suggestion-label">干预建议：</text>
+        <text>{{item.suggestion}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <button class="ghost-btn" bindtap="exportReport">导出报告</button>
+    <button class="primary-btn" bindtap="addIntervention">添加干预记录</button>
+  </view>
+</view>

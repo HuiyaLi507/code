@@ -1,0 +1,63 @@
+<view class="records-page container">
+  <block wx:if="{{mode === 'warning'}}">
+    <view class="notify-card section">
+      <view class="section-title">预警系统</view>
+      <view class="muted">行为分析产生的待判断事件，确认霸凌后将进入事件记录</view>
+    </view>
+
+    <view class="record-card section" wx:for="{{events}}" wx:key="id">
+      <view class="record-top">
+        <view class="record-title">{{item.title}}</view>
+        <view class="record-level {{item.riskLevel === '高' ? 'high' : item.riskLevel === '中' ? 'medium' : 'low'}}">{{item.riskLevel}}</view>
+      </view>
+      <view class="record-line">时间：{{item.time}}</view>
+      <view class="record-line">地点：{{item.location}}</view>
+      <view class="record-line">来源：{{item.source}}</view>
+      <view class="record-line" wx:if="{{item.description}}">描述：{{item.description}}</view>
+      <view class="record-footer">
+        <view class="status-badge pending">待判断</view>
+        <view class="record-actions">
+          <text class="tag-btn play" wx:if="{{item.videoFile}}" data-file="{{item.videoFile}}" bindtap="playVideo">▶播放</text>
+          <text class="tag-btn confirm" data-id="{{item.id}}" bindtap="confirm">✓确认霸凌</text>
+          <text class="tag-btn reject" data-id="{{item.id}}" bindtap="reject">✗误报</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{events.length === 0}}">
+      <view class="muted">暂无待判断事件</view>
+    </view>
+  </block>
+
+  <block wx:if="{{mode === 'records'}}">
+    <view class="notify-card section">
+      <view class="section-title">事件记录</view>
+      <view class="muted">已确认的霸凌事件和手动上报的历史记录</view>
+    </view>
+
+    <view class="record-card section" wx:for="{{events}}" wx:key="id">
+      <view class="record-top">
+        <view class="record-title">{{item.title}}</view>
+        <view class="record-level {{item.riskLevel === '高' ? 'high' : item.riskLevel === '中' ? 'medium' : 'low'}}">{{item.riskLevel}}</view>
+      </view>
+      <view class="record-line">时间：{{item.time}}</view>
+      <view class="record-line">地点：{{item.location}}</view>
+      <view class="record-line">来源：{{item.source}}</view>
+      <view class="record-line" wx:if="{{item.description}}">描述：{{item.description}}</view>
+      <view class="record-footer">
+        <view class="status-badge {{item.status === '确认霸凌' ? 'confirmed' : 'rejected'}}">{{item.status}}</view>
+        <text class="tag-btn play" wx:if="{{item.videoFile}}" data-file="{{item.videoFile}}" bindtap="playVideo">▶播放</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{events.length === 0}}">
+      <view class="muted">暂无事件记录</view>
+    </view>
+  </block>
+
+  <view class="modal-mask" wx:if="{{showVideoModal}}" bindtap="closeVideo"></view>
+  <view class="video-modal" wx:if="{{showVideoModal}}">
+    <video class="video-player" src="{{currentVideo}}" controls autoplay></video>
+    <button class="primary-btn small" bindtap="closeVideo" style="margin-top:12rpx;">关闭</button>
+  </view>
+</view>

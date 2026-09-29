@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">文本霸凌检测</view>
+    <textarea class="textarea" value="{{content}}" placeholder="请输入待检测文本" bindinput="onInput"></textarea>
+    <button class="primary-btn submit" loading="{{loading}}" bindtap="submit">开始检测</button>
+  </view>
+
+  <view wx:if="{{result}}" class="result-card section result">
+    <view class="result-title">检测结果：{{result.result}}</view>
+    <view class="result-score">风险分：{{result.riskScore}}</view>
+    <view class="muted">命中关键词：{{result.matchedKeywords.length ? result.matchedKeywords.join('、') : '无'}}</view>
+  </view>
+</view>

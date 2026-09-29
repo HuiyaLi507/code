@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/index/index",
+    "pages/class/index",
+    "pages/records/index",
+    "pages/mental/index",
+    "pages/behavior/index",
+    "pages/assessment/index",
+    "pages/text/index",
+    "pages/audio/index",
+    "pages/video/index",
+    "pages/face/index",
+    "pages/monitor/index",
+    "pages/report/index",
+    "pages/stats/index",
+    "pages/tracking/index",
+    "pages/users/index",
+    "pages/permissions/index",
+    "pages/trends/index",
+    "pages/profile/index",
+    "pages/parent/index/index",
+    "pages/parent/profile/index",
+    "pages/parent/child/index",
+    "pages/contacts/index",
+    "pages/messages/index",
+    "pages/parent/contacts/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "稷视智安",
+    "navigationBarBackgroundColor": "#081225",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#081225",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.camera": {
+      "desc": "用于实时检测校园安全"
+    }
+  }
+}

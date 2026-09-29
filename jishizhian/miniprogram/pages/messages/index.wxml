@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">通知消息</view>
+    <view class="muted" style="margin-bottom: 20rpx;">来自教师的通知和消息</view>
+
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <view class="empty-icon">💬</view>
+      <view class="muted">暂无消息</view>
+    </view>
+
+    <view class="msg-card" wx:for="{{messages}}" wx:key="id" wx:for-item="msg">
+      <view class="msg-header">
+        <view class="msg-from">{{msg.from}}</view>
+        <view class="msg-time">{{msg.time}}</view>
+      </view>
+      <view class="msg-body">{{msg.content}}</view>
+    </view>
+  </view>
+</view>

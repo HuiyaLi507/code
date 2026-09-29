@@ -1,0 +1,30 @@
+<view class="home-page">
+  <view class="home-header">
+    <view class="header-title-wrap">
+      <view class="header-logo">智</view>
+      <view class="header-title">稷视智安 · 家长端</view>
+    </view>
+    <view class="header-time">{{now}}</view>
+  </view>
+
+  <view class="home-body">
+    <view class="module" wx:for="{{modules}}" wx:key="index" wx:for-item="group" wx:for-index="idx">
+      <view class="module-title {{idx === 0 ? 'decision' : ''}}">
+        {{idx === 0 ? '我的关注' : '校园服务'}}
+      </view>
+      <view class="module-grid">
+        <view class="module-btn {{item.color}}" wx:for="{{group}}" wx:key="title" data-path="{{item.path}}" bindtap="goPage">
+          <view class="module-icon">{{item.icon}}</view>
+          <view>{{item.title}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-item {{activeNav === item.path ? 'active' : ''}}" wx:for="{{navItems}}" wx:key="path" data-path="{{item.path}}" bindtap="switchTab">
+      <view class="bottom-nav-icon">{{item.icon}}</view>
+      <view>{{item.label}}</view>
+    </view>
+  </view>
+</view>

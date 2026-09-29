@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">嫌疑人员检测</view>
+
+    <view class="upload-area {{imageFile ? 'has-file' : ''}}" bindtap="chooseImage">
+      <view class="upload-icon">📷</view>
+      <view wx:if="{{!imageFile}}" class="upload-text">拍照或上传人脸照片进行比对</view>
+      <view wx:if="{{imageFile}}" class="upload-text">{{imageFile.name}}</view>
+      <view class="muted">{{imageFile.size}}</view>
+    </view>
+
+    <image wx:if="{{previewUrl}}" src="{{previewUrl}}" mode="aspectFit" class="preview-img"></image>
+
+    <button class="primary-btn submit" loading="{{loading}}" disabled="{{!imageFile}}" bindtap="submit">
+      {{uploading ? '上传中...' : '开始比对'}}
+    </button>
+  </view>
+
+  <!-- 匹配到嫌疑人员 -->
+  <view wx:if="{{result && result.isSuspect}}" class="result-card section result" style="border-color: rgba(255, 60, 60, 0.4);">
+    <view class="result-title" style="color: #ff4d4f;">⚠️ 匹配到嫌疑人员</view>
+    <view class="result-score" style="font-size: 38rpx; color: #ff4d4f;">{{result.matchName}}</view>
+    <view class="muted" style="margin: 12rpx 0;">相似度：{{result.similarity}}</view>
+    <view class="muted" style="margin: 6rpx 0;">风险等级：
+      <text style="color: {{result.riskLevel === '高' ? '#ff4d4f' : '#ffa940'}}; font-weight:600;">{{result.riskLevel}}</text>
+    </view>
+    <view class="muted" style="margin-top: 10rpx; padding: 16rpx; background: rgba(255,60,60,0.08); border-radius: 12rpx;">
+      备注：{{result.description}}
+    </view>
+  </view>
+
+  <!-- 未匹配到嫌疑人员 -->
+  <view wx:if="{{result && !result.isSuspect}}" class="result-card section result" style="border-color: rgba(0, 217, 90, 0.3);">
+    <view class="result-title" style="color: #00d95a;">✅ {{result.matchName}}</view>
+    <view class="muted" style="margin-top: 12rpx;">相似度：{{result.similarity}}</view>
+    <view class="muted" style="margin-top: 6rpx;">{{result.description}}</view>
+  </view>
+</view>

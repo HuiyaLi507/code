@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 家长端：联系老师 -->
+  <view wx:if="{{isContactTeacher}}" class="panel section">
+    <view class="section-title">联系老师</view>
+    <view class="muted" style="margin-bottom: 20rpx;">向班主任王老师发送消息</view>
+    <view class="contact-item teacher" bindtap="contactTeacher">
+      <view class="contact-avatar">王</view>
+      <view class="contact-info">
+        <view class="contact-name">王老师</view>
+        <view class="contact-child">班主任 · 在线</view>
+      </view>
+      <view class="contact-send">发送消息</view>
+    </view>
+  </view>
+
+  <!-- 教师端：家长通讯录 -->
+  <view wx:if="{{role === 'teacher'}}" class="panel section">
+    <view class="section-title">家长通讯录</view>
+    <view class="muted" style="margin-bottom: 20rpx;">点击家长可发送通知消息</view>
+    <view class="contact-item" wx:for="{{contacts}}" wx:key="name" data-idx="{{index}}" bindtap="openMsg">
+      <view class="contact-avatar">{{item.name[0]}}</view>
+      <view class="contact-info">
+        <view class="contact-name">{{item.name}}</view>
+        <view class="contact-child">孩子：{{item.child}} · {{item.phone}}</view>
+      </view>
+      <view class="contact-send">发送消息</view>
+    </view>
+  </view>
+
+  <!-- 最近消息 -->
+  <view class="panel section" wx:if="{{msgList.length > 0}}">
+    <view class="section-title small">最近消息</view>
+    <view class="msg-item" wx:for="{{msgList}}" wx:key="id" wx:for-item="msg">
+      <view class="msg-header-line">
+        <text class="msg-from">{{msg.from}}</text>
+        <text class="msg-arrow">→</text>
+        <text class="msg-to">{{msg.to}}</text>
+        <text class="msg-time">{{msg.time}}</text>
+      </view>
+      <view class="msg-content">{{msg.content}}</view>
+    </view>
+  </view>
+
+  <!-- 发消息弹窗 -->
+  <view class="modal-mask" wx:if="{{showMsgModal}}" bindtap="closeMsg"></view>
+  <view class="modal-box" wx:if="{{showMsgModal}}">
+    <view class="modal-title">发送给：{{msgTarget.name}}</view>
+    <textarea class="msg-textarea" placeholder="输入消息内容..." value="{{msgContent}}" bindinput="onMsgInput"></textarea>
+    <view class="modal-actions">
+      <button class="primary-btn small" bindtap="sendMsg">发送</button>
+      <button class="primary-btn small" style="background:rgba(255,255,255,0.1);" bindtap="closeMsg">取消</button>
+    </view>
+  </view>
+</view>

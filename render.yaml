@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: jishizhian
+    runtime: docker
+    plan: free
+    dockerfilePath: ./jishizhian/Dockerfile
+    dockerContext: ./jishizhian
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_USERNAME
+        value: admin
+      - key: APP_PASSWORD
+        sync: false
+      - key: MOONSHOT_API_KEY
+        sync: false
+      - key: VIDEO_VISION_MODEL
+        value: kimi-k2.6
+      - key: GATEWAY_FEED_URL
+        value: ""

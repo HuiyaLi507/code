@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="notify-card section">
+    <view class="section-title">行为分析</view>
+    <view class="muted">上传分析：上传视频检测霸凌行为 | 实时分析：通过边缘网关实时监测</view>
+  </view>
+
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'upload' ? 'active' : ''}}" data-mode="upload" bindtap="switchMode">📁 上传分析</view>
+    <view class="mode-tab {{mode === 'realtime' ? 'active' : ''}}" data-mode="realtime" bindtap="switchMode">📡 实时分析</view>
+  </view>
+
+  <!-- ======================== 上传分析 ======================== -->
+  <block wx:if="{{mode === 'upload'}}">
+    <view class="panel section">
+      <view class="upload-area" bindtap="chooseVideo">
+        <view class="upload-icon">📹</view>
+        <view class="upload-text">点击上传视频</view>
+        <view class="muted">支持 MP4/AVI 格式，单个文件不超过 50MB</view>
+      </view>
+      <view class="video-list" wx:if="{{videos.length > 0}}">
+        <view class="video-item" wx:for="{{videos}}" wx:key="id" wx:for-index="idx">
+          <view class="video-info">
+            <view class="video-name">{{item.name}}</view>
+            <view class="video-meta">{{item.duration}} · {{item.size}}</view>
+          </view>
+          <view class="video-actions">
+            <text class="action-btn" bindtap="playVideo" data-idx="{{idx}}">▶ 播放</text>
+            <text class="action-btn" bindtap="analyzeVideo" data-id="{{item.id}}">分析</text>
+            <text class="action-btn delete" bindtap="deleteVideo" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{showProgress}}" class="progress-section section">
+      <view class="progress-bar-bg">
+        <view class="progress-bar-fill" style="width: {{progress}}%;"></view>
+      </view>
+      <view class="progress-text">{{progressMsg}}</view>
+    </view>
+    <view class="list-card section" wx:if="{{analysisResults.length > 0}}">
+      <view class="section-title small">分析结果</view>
+      <view class="result-item" wx:for="{{analysisResults}}" wx:key="videoId">
+        <view class="result-header">
+          <view class="result-video">{{item.videoName}}</view>
+          <view class="result-level {{item.riskLevelClass}}">{{item.riskLevel}}</view>
+        </view>
+        <view class="result-confidence">{{item.label}} · 判断信心: {{item.confidence}}%</view>
+        <view class="muted">{{item.description}}</view>
+        <view class="tags-section" wx:if="{{item.behaviorTags && item.behaviorTags.length > 0}}">
+          <view class="tags-title">行为标签</view>
+          <view class="tag-list">
+            <text class="tag" wx:for="{{item.behaviorTags}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+        <view class="clips-section" wx:if="{{item.clips && item.clips.length > 0}}">
+          <view class="clips-title">⚠️ 风险片段</view>
+          <view class="clip-item" wx:for="{{item.clips}}" wx:key="time" wx:for-item="clip">
+            <view class="clip-time">{{clip.time}}</view>
+            <view class="clip-desc">{{clip.summary}}</view>
+            <view class="clip-level">风险等级: {{clip.level}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <button class="primary-btn" wx:if="{{videos.length > 0}}" bindtap="batchAnalyze">批量分析全部视频</button>
+  </block>
+
+  <!-- ======================== 实时分析 ======================== -->
+  <block wx:if="{{mode === 'realtime'}}">
+    <!-- 双缓冲画面 -->
+    <view class="panel section" wx:if="{{detecting}}">
+      <view class="section-title small">实时画面</view>
+      <view class="feed-wrap">
+        <image class="feed-frame" src="{{frameA}}" style="display:{{showA?'block':'none'}};background:#000" bindload="onFrameA" binderror="onFrameError"></image>
+        <image class="feed-frame" src="{{frameB}}" style="display:{{showA?'none':'block'}};background:#000" bindload="onFrameB" binderror="onFrameError"></image>
+      </view>
+    </view>
+
+    <view class="panel section">
+      <view class="status-card {{result.riskLevel === '高' || result.riskLevel === '中' ? 'alert' : ''}}">
+        <view class="status-risk" wx:if="{{!detecting}}">📡 点击下方按钮开始检测</view>
+        <view class="status-risk" wx:if="{{detecting && !result.riskLevel}}">网关检测</view>
+        <view class="status-risk" wx:if="{{result.riskLevel}}">{{result.label || result.riskLevel}}</view>
+        <view class="status-desc">{{statusText}}</view>
+      </view>
+    </view>
+
+    <view style="text-align:center;padding:0 28rpx;">
+      <button class="{{detecting ? 'ghost-btn' : 'primary-btn'}}" bindtap="toggleDetection" style="width:100%;">
+        {{detecting ? '⏹ 停止检测' : '📡 连接检测'}}
+      </button>
+    </view>
+
+    <view class="panel section" wx:if="{{logs.length > 0}}">
+      <view class="section-title small">检测记录</view>
+      <view class="feed-item" wx:for="{{logs}}" wx:key="*this"><text class="feed-desc">{{item}}</text></view>
+    </view>
+  </block>
+
+  <view class="modal-mask" wx:if="{{showVideoModal}}" bindtap="closeVideo"></view>
+  <view class="video-modal" wx:if="{{showVideoModal}}">
+    <video class="video-player" src="{{currentVideo}}" controls autoplay></video>
+    <button class="primary-btn small" bindtap="closeVideo" style="margin-top:16rpx;">关闭</button>
+  </view>
+</view>

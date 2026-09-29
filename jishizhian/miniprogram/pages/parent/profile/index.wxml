@@ -1,0 +1,29 @@
+<view class="profile-page">
+  <view class="profile-card section user-card">
+    <view class="avatar">{{user ? user.name[0] : '家'}}</view>
+    <view class="user-meta">
+      <view class="user-name">{{user ? user.name : '家长'}}</view>
+      <view class="muted">孩子：{{user ? user.childName : ''}} · {{user ? user.className : ''}}</view>
+      <view class="muted">{{user ? user.school : ''}}</view>
+    </view>
+  </view>
+
+  <view class="profile-card section">
+    <view class="section-title">个人信息</view>
+    <view class="profile-row"><text class="label">身份</text><text>家长</text></view>
+    <view class="profile-row"><text class="label">孩子姓名</text><text>{{user ? user.childName : ''}}</text></view>
+    <view class="profile-row"><text class="label">孩子班级</text><text>{{user ? user.className : ''}}</text></view>
+    <view class="profile-row"><text class="label">学校</text><text>{{user ? user.school : ''}}</text></view>
+  </view>
+
+  <view class="panel section" style="margin-top: 24rpx;">
+    <button class="primary-btn" bindtap="logout" style="background: rgba(255,87,87,0.2); color: #ff9d9d;">退出登录</button>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-item {{activeNav === item.path ? 'active' : ''}}" wx:for="{{navItems}}" wx:key="path" data-path="{{item.path}}" bindtap="switchTab">
+      <view class="bottom-nav-icon">{{item.icon}}</view>
+      <view>{{item.label}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">视频暴力识别</view>
+
+    <view class="upload-area {{videoFile ? 'has-file' : ''}}" bindtap="chooseVideo">
+      <view class="upload-icon">🎬</view>
+      <view wx:if="{{!videoFile}}" class="upload-text">点击选择视频</view>
+      <view wx:if="{{videoFile}}" class="upload-text">{{videoFile.name}}</view>
+      <view class="muted">{{videoFile.duration}} · {{videoFile.size}}</view>
+    </view>
+
+    <button class="primary-btn submit" loading="{{loading}}" disabled="{{!videoFile}}" bindtap="submit">
+      {{uploading ? '上传中...' : '分析视频'}}
+    </button>
+  </view>
+
+  <!-- 进度条 -->
+  <view wx:if="{{showProgress}}" class="section progress-section">
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{progress}}%;"></view>
+    </view>
+    <view class="progress-text">{{progressMsg}}</view>
+    <view class="progress-pct">{{progress}}%</view>
+  </view>
+
+  <!-- 结果 -->
+  <view wx:if="{{result}}" class="result-card section result">
+    <view class="result-title">{{result.label}}</view>
+    <view class="result-score">判断信心：{{result.confidence}}</view>
+
+    <!-- 事件描述 -->
+    <view wx:if="{{result.description}}" class="desc-section">
+      <view class="desc-label">📝 检测结果</view>
+      <view class="desc-text">{{result.description}}</view>
+    </view>
+
+    <view wx:for="{{result.clips}}" wx:key="time" class="clip-item">
+      <view>{{item.time}} / {{item.level}}风险</view>
+      <view class="muted">{{item.summary}}</view>
+    </view>
+  </view>
+</view>

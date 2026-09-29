@@ -1,0 +1,158 @@
+<view class="container">
+  <view class="notify-card section">
+    <view class="section-title">心理健康评估</view>
+    <view class="muted">HTP 绘画测试 / 心理问卷评估</view>
+  </view>
+
+  <!-- 评估方式 -->
+  <view class="panel section">
+    <view class="section-title small">评估方式</view>
+    <view class="method-grid">
+      <view class="method-item {{selectedMethod === 'htp' ? 'active' : ''}}" bindtap="selectMethod" data-method="htp">
+        <view class="method-icon">🖼️</view>
+        <view class="method-name">HTP 绘画测试</view>
+        <view class="method-desc">房树人投射测验</view>
+      </view>
+      <view class="method-item {{selectedMethod === 'questionnaire' ? 'active' : ''}}" bindtap="selectMethod" data-method="questionnaire">
+        <view class="method-icon">📋</view>
+        <view class="method-name">问卷评估</view>
+        <view class="method-desc">心理量表</view>
+      </view>
+      <view class="method-item {{selectedMethod === 'observation' ? 'active' : ''}}" bindtap="selectMethod" data-method="observation">
+        <view class="method-icon">👁️</view>
+        <view class="method-name">行为观察</view>
+        <view class="method-desc">日常表现</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== HTP 绘画测试 ====== -->
+  <block wx:if="{{selectedMethod === 'htp'}}">
+    <view class="panel section">
+      <view class="section-title small">上传绘画作品</view>
+      <view class="upload-area" bindtap="chooseImage">
+        <view class="upload-icon">🎨</view>
+        <view class="upload-text">点击上传学生绘画照片</view>
+        <view class="muted">支持房树人测试图画分析</view>
+      </view>
+      <view class="image-preview" wx:if="{{htpImage}}">
+        <image src="{{htpImage}}" mode="aspectFit" class="preview-img"></image>
+        <button class="primary-btn" bindtap="analyzeDrawing">开始分析</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- ====== 行为观察 ====== -->
+  <block wx:if="{{selectedMethod === 'observation'}}">
+    <view class="panel section">
+      <view class="muted" style="text-align:center;padding:60rpx 0;">行为观察功能开发中，敬请期待</view>
+    </view>
+  </block>
+
+  <!-- ====== 问卷评估 ====== -->
+  <block wx:if="{{selectedMethod === 'questionnaire'}}">
+    <!-- 问卷选择 -->
+    <view class="panel section">
+      <view class="section-title small">选择量表</view>
+      <view class="q-type-grid">
+        <view class="q-type-item {{qKey === 'phq9' ? 'active' : ''}}" data-key="phq9" bindtap="selectQuestionnaire">
+          <view class="q-type-icon">📋</view>
+          <view>PHQ-9</view>
+          <view class="q-type-desc">抑郁筛查</view>
+        </view>
+        <view class="q-type-item {{qKey === 'gad7' ? 'active' : ''}}" data-key="gad7" bindtap="selectQuestionnaire">
+          <view class="q-type-icon">😰</view>
+          <view>GAD-7</view>
+          <view class="q-type-desc">焦虑筛查</view>
+        </view>
+        <view class="q-type-item {{qKey === 'adapt' ? 'active' : ''}}" data-key="adapt" bindtap="selectQuestionnaire">
+          <view class="q-type-icon">🏫</view>
+          <view>校园适应</view>
+          <view class="q-type-desc">适应评估</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 问卷题目 -->
+    <view class="panel section" wx:if="{{!qFinished}}">
+      <view class="section-title small">{{QS[qKey].name}}</view>
+      <view class="muted" style="margin-bottom:20rpx;">{{QS[qKey].desc}}</view>
+
+      <view class="q-item" wx:for="{{QS[qKey].questions}}" wx:key="*this" wx:for-index="idx">
+        <view class="q-number">{{idx+1}}</view>
+        <view class="q-body">
+          <view class="q-text">{{item}}</view>
+          <view class="q-options">
+            <view
+              class="q-option {{qAnswers[idx] === oi ? 'selected' : ''}}"
+              wx:for="{{QS[qKey].options}}"
+              wx:for-index="oi"
+              wx:key="*this"
+              data-idx="{{idx}}"
+              data-val="{{oi}}"
+              bindtap="selectAnswer"
+            >{{item}}</view>
+          </view>
+        </view>
+      </view>
+
+      <button class="primary-btn" style="margin-top:20rpx;" bindtap="submitQuestionnaire">提交测评</button>
+    </view>
+
+    <!-- 测评结果 -->
+    <view class="panel section result" wx:if="{{qFinished && qResult}}">
+      <view class="section-title small">测评结果</view>
+
+      <view class="q-result-header">
+        <view class="q-result-score">{{qResult.total}}<text class="q-score-unit">分</text></view>
+        <view class="q-result-level {{qResult.levelClass}}">{{qResult.level}}</view>
+      </view>
+
+      <view class="q-result-desc">{{qResult.desc}}</view>
+      <view class="q-result-suggestion">
+        <text class="suggestion-label">参考建议：</text>
+        {{qResult.suggestion}}
+      </view>
+
+      <view class="q-result-actions">
+        <button class="ghost-btn" bindtap="resetQuestionnaire">重新作答</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- ====== 评估记录 ====== -->
+  <view class="list-card section" wx:if="{{assessmentResults.length > 0}}">
+    <view class="section-title small">评估记录</view>
+    <view class="assessment-item" wx:for="{{assessmentResults}}" wx:key="id" data-idx="{{index}}" bindtap="viewDetail">
+      <view class="assessment-header">
+        <view>
+          <view class="assessment-student">{{item.studentName}}</view>
+          <view class="assessment-time muted">{{item.time}}</view>
+        </view>
+        <view class="assessment-score {{item.scoreClass}}">{{item.score}}分</view>
+      </view>
+      <view class="assessment-method">{{item.method}}</view>
+      <view class="assessment-result">{{item.result}}</view>
+    </view>
+  </view>
+
+  <!-- HTP 详情弹窗 -->
+  <view class="modal-mask" wx:if="{{htpPreview}}" bindtap="closeDetail"></view>
+    <view class="htp-modal" wx:if="{{htpPreview}}">
+    <scroll-view scroll-y class="htp-scroll">
+      <view class="htp-header">
+        <view class="htp-score">心理状态评分：{{htpPreview.score}}分</view>
+        <view class="htp-level" style="color:{{htpPreview.score < 60 ? '#ff6b6b' : '#5cc'}};">{{htpPreview.score < 60 ? '需关注' : '良好'}}</view>
+      </view>
+      <view wx:for="{{htpPreview.details ? [htpPreview.details.overall, htpPreview.details.house, htpPreview.details.tree, htpPreview.details.figure, htpPreview.details.suggestion] : []}}" wx:key="title">
+        <view class="htp-section-title">{{item.title}}</view>
+        <view class="htp-item" wx:for="{{item.items}}" wx:key="*this">• {{item}}</view>
+      </view>
+      <view class="htp-section-title" wx:if="{{htpPreview.dimensions.length > 0}}">维度评分</view>
+      <view wx:for="{{htpPreview.dimensions}}" wx:key="name" wx:if="{{htpPreview.dimensions.length > 0}}">
+        <view class="htp-dim-item">{{item.name}}：{{item.score}}分 — {{item.suggestion}}</view>
+      </view>
+    </scroll-view>
+    <button class="primary-btn small" bindtap="closeDetail" style="margin-top:16rpx;">关闭</button>
+  </view>
+</view>

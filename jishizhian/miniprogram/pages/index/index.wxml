@@ -1,0 +1,36 @@
+<view class="home-page">
+  <view class="home-header">
+    <view class="header-title-wrap">
+      <view class="header-logo">智</view>
+      <view class="header-title">稷视智安</view>
+    </view>
+    <view class="header-time">{{now}}</view>
+  </view>
+
+  <view class="home-body">
+    <view class="module" wx:for="{{modules}}" wx:key="index" wx:for-item="group" wx:for-index="idx">
+      <view class="module-title {{idx === 2 ? 'decision' : ''}}">
+        {{idx === 0 ? '校园管控' : idx === 1 ? '事件处置' : idx === 2 ? '决策分析' : idx === 3 ? '事件配置' : '系统管理'}}
+      </view>
+      <view class="module-grid">
+        <view class="module-btn {{item.className}}" wx:for="{{group}}" wx:key="title" data-path="{{item.path}}" bindtap="goPage">
+          <view class="module-icon">{{item.icon}}</view>
+          <view>{{item.title}}</view>
+        </view>
+      </view>
+      <view wx:if="{{idx === 2}}" class="module-stats">
+        <view class="module-stat" wx:for="{{stats}}" wx:key="label">
+          <view class="module-stat-value">{{item.value}}</view>
+          <view class="module-stat-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-item {{activeNav === item.path ? 'active' : ''}}" wx:for="{{navItems}}" wx:key="path" data-path="{{item.path}}" bindtap="switchTab">
+      <view class="bottom-nav-icon">{{item.icon}}</view>
+      <view>{{item.label}}</view>
+    </view>
+  </view>
+</view>

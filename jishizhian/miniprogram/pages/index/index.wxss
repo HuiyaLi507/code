@@ -1,0 +1,128 @@
+.home-page {
+  min-height: 100vh;
+  padding: 22rpx 24rpx 144rpx;
+  background: linear-gradient(180deg, #081225, #101f3a);
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22rpx;
+}
+
+.header-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  background: #18adff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  font-weight: 700;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.header-time {
+  font-size: 22rpx;
+  color: #adc4e2;
+}
+
+.home-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.module {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: rgba(16, 31, 58, 0.95);
+  border: 1rpx solid rgba(76, 191, 255, 0.18);
+}
+
+.module-title {
+  text-align: center;
+  color: #39bfff;
+  font-weight: 600;
+  padding-bottom: 16rpx;
+  margin-bottom: 18rpx;
+  border-bottom: 1rpx solid rgba(76, 191, 255, 0.2);
+}
+
+.module-title.decision {
+  color: #ffa53a;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.module-btn {
+  border-radius: 18rpx;
+  min-height: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.module-btn.light {
+  background: #0077cc;
+}
+
+.module-btn.blue {
+  background: #0056b3;
+}
+
+.module-btn.orange {
+  background: #ff9800;
+}
+
+.module-btn.deep-orange {
+  background: #cc6600;
+}
+
+.module-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.module-stats {
+  margin-top: 18rpx;
+}
+
+.module-stat {
+  background: rgba(255, 152, 0, 0.18);
+  border-radius: 16rpx;
+  padding: 16rpx;
+  margin-bottom: 14rpx;
+  text-align: center;
+}
+
+.module-stat-value {
+  color: #ffa53a;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.module-stat-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #d5dfec;
+}

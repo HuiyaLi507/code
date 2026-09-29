@@ -1,0 +1,50 @@
+.profile-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 144rpx;
+}
+
+.section {
+  padding: 28rpx;
+  margin-bottom: 22rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #1ab3ff, #2f62ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-weight: 700;
+  margin-right: 24rpx;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.user-name {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.profile-row,
+.model-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(151, 188, 255, 0.1);
+}
+
+.label {
+  color: #9fc0e3;
+}

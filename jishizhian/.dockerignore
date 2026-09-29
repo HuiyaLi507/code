@@ -1,0 +1,11 @@
+.env
+.env.*
+__pycache__
+**/__pycache__
+**/*.pyc
+data
+**/uploads
+**/logs
+**/models_cache
+**/events_store.json
+miniprogram

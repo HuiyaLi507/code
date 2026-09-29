@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">事件上报</view>
+    <input class="input" placeholder="事件标题" value="{{title}}" bindinput="onTitle" />
+    <input class="input" placeholder="事发地点" value="{{place}}" bindinput="onPlace" style="margin-top:16rpx" />
+    <textarea class="textarea" placeholder="事件描述" value="{{description}}" bindinput="onDesc" style="margin-top:16rpx"></textarea>
+
+    <view style="margin-top:24rpx;display:flex;gap:16rpx;">
+      <view wx:for="{{levels}}" wx:key="*this"
+        style="flex:1;text-align:center;padding:14rpx;border-radius:14rpx;background:{{item===level?'rgba(255,60,60,0.2)':'rgba(255,255,255,0.05)'}};color:{{item===level?'#ff4d4f':'#9db6d8'}};font-weight:{{item===level?'600':'400'}};border:1rpx solid {{item===level?'rgba(255,60,60,0.4)':'transparent'}}"
+        data-level="{{item}}" bindtap="selectLevel">{{item}}</view>
+    </view>
+
+    <button class="primary-btn" loading="{{submitting}}" bindtap="submit" style="margin-top:28rpx">提交上报</button>
+  </view>
+</view>

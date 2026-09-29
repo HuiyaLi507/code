@@ -1,0 +1,104 @@
+<view class="class-page">
+
+  <!-- ===== 信息栏 ===== -->
+  <view class="profile-card section info-card" bindtap="openEditInfo">
+    <view class="info-avatar" bindtap="changeAvatar">
+      <image wx:if="{{user.avatar}}" src="{{user.avatar}}" class="avatar-img"></image>
+      <view wx:else class="avatar-placeholder">{{user.name[0]}}</view>
+      <view class="avatar-badge">换</view>
+    </view>
+    <view class="info-meta">
+      <view class="info-name">{{user.name}}</view>
+      <view class="muted">{{user.school}}</view>
+      <view class="muted">{{user.className}} · 班主任</view>
+    </view>
+    <view class="info-edit-hint">›</view>
+  </view>
+
+  <!-- ===== 天数统计栏 ===== -->
+  <view class="panel section stats-row">
+    <view class="stat-box">
+      <view class="stat-num">{{stats.checkInDays}}</view>
+      <view class="stat-label">打卡天数</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-box">
+      <view class="stat-num safe">{{stats.safeDays}}</view>
+      <view class="stat-label">连续无霸凌天数</view>
+    </view>
+  </view>
+
+  <!-- ===== 霸凌统计栏 ===== -->
+  <view class="panel section">
+    <view style="display:flex;justify-content:space-between;align-items:center">
+      <view class="section-title" style="margin-bottom:0">本月霸凌事件</view>
+      <view style="font-size:52rpx;font-weight:700;color:#ff4d4f">{{stats.monthlyIncidents}}<text style="font-size:24rpx;color:#9db6d8;font-weight:400"> 件</text></view>
+    </view>
+  </view>
+
+  <!-- ===== 日历栏 ===== -->
+  <view class="panel section calendar-section">
+    <!-- 月份导航 -->
+    <view class="calendar-nav">
+      <text class="nav-btn" bindtap="prevMonth">‹</text>
+      <view class="nav-title">{{monthLabel}}</view>
+      <text class="nav-btn" bindtap="nextMonth">›</text>
+    </view>
+
+    <!-- 星期头 -->
+    <view class="calendar-header">
+      <view wx:for="{{weekDays}}" wx:key="*this" class="calendar-weekday">{{item}}</view>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="calendar-grid">
+      <view wx:for="{{calendar}}" wx:key="id" class="calendar-cell {{item.empty?'empty':''}} {{item.isBullying?'bullying':''}} {{item.isToday?'today':''}} {{item.isFuture?'future':''}}">
+        <text wx:if="{{!item.empty}}" class="calendar-day">{{item.day}}</text>
+      </view>
+    </view>
+
+    <!-- 图例 -->
+    <view class="calendar-legend">
+      <view class="legend-item"><view class="legend-dot bullying-dot"></view>发生霸凌</view>
+    </view>
+  </view>
+
+  <!-- ===== 编辑信息弹窗 ===== -->
+  <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+    <view class="modal" catchtap="">
+      <view class="modal-title">编辑信息</view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">教师姓名</text>
+          <input class="form-input" value="{{editForm.name}}" placeholder="请输入教师姓名" data-field="name" bindinput="onEditInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">学校名称</text>
+          <input class="form-input" value="{{editForm.school}}" placeholder="请输入学校名称" data-field="school" bindinput="onEditInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">班级名称</text>
+          <input class="form-input" value="{{editForm.className}}" placeholder="请输入班级名称" data-field="className" bindinput="onEditInput" />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn btn-cancel" bindtap="closeEditModal">取消</button>
+        <button class="btn btn-confirm" bindtap="saveEditInfo">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 底部导航 ===== -->
+  <view class="bottom-nav">
+    <view
+      class="bottom-nav-item {{activeNav === item.path ? 'active' : ''}}"
+      wx:for="{{navItems}}" wx:key="path"
+      data-path="{{item.path}}"
+      bindtap="switchTab"
+    >
+      <view class="bottom-nav-icon">{{item.icon}}</view>
+      <view>{{item.label}}</view>
+    </view>
+  </view>
+
+</view>

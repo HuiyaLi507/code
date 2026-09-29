@@ -1,0 +1,27 @@
+.section {
+  padding: 28rpx;
+  margin-top: 24rpx;
+}
+
+.tips {
+  margin-bottom: 20rpx;
+}
+
+.submit {
+  margin-top: 20rpx;
+}
+
+.result-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 14rpx;
+}
+
+.result-score {
+  color: #53d0ff;
+}
+
+.result-note {
+  margin-top: 18rpx;
+  line-height: 1.7;
+}

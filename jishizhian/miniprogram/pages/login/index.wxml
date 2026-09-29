@@ -1,0 +1,36 @@
+<view class="login-page">
+  <view class="login-top">
+    <view class="logo">稷</view>
+    <view class="title">稷视智安</view>
+    <view class="subtitle">校园欺凌监测与预警小程序</view>
+  </view>
+
+  <view class="login-card box">
+    <!-- 角色切换 -->
+    <view class="role-tabs">
+      <view class="role-tab {{role === 'teacher' ? 'active' : ''}}" data-role="teacher" bindtap="switchRole">教师登录</view>
+      <view class="role-tab {{role === 'parent' ? 'active' : ''}}" data-role="parent" bindtap="switchRole">家长登录</view>
+    </view>
+
+    <!-- 教师登录 -->
+    <view wx:if="{{role === 'teacher'}}">
+      <input class="input" placeholder="教师账号" value="{{account}}" bindinput="onInput" data-field="account" />
+      <input class="input mt" password placeholder="密码" value="{{password}}" bindinput="onInput" data-field="password" />
+      <view class="demo-hint">测试账号：admin / 123456</view>
+    </view>
+
+    <!-- 家长登录 -->
+    <view wx:if="{{role === 'parent'}}">
+      <input class="input" placeholder="孩子姓名" value="{{childName}}" bindinput="onInput" data-field="childName" />
+      <input class="input mt" placeholder="孩子学号" value="{{childId}}" bindinput="onInput" data-field="childId" />
+      <view class="demo-hint">测试账号：小明 / 2024001</view>
+    </view>
+
+    <view class="notice-row" bindtap="toggleNotice">
+      <view class="notice-check {{agreeNotice ? 'checked' : ''}}">{{agreeNotice ? '✓' : ''}}</view>
+      <view class="muted">{{role === 'teacher' ? '允许接收通知，便于风险事件第一时间提醒教师' : '允许接收通知，便于及时了解孩子在校情况'}}</view>
+    </view>
+
+    <button class="primary-btn login-btn" bindtap="login">{{role === 'teacher' ? '教师登录' : '家长登录'}}</button>
+  </view>
+</view>

@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 孩子信息卡片 -->
+  <view class="panel section">
+    <view class="section-title">我的孩子</view>
+    <view class="child-info">
+      <view class="child-avatar">{{user ? (user.childName ? user.childName[0] : '宝') : '宝'}}</view>
+      <view class="child-meta">
+        <view class="child-name">{{user ? user.childName : '宝宝'}}</view>
+        <view class="muted">{{user ? user.className : ''}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-grid" style="margin-top: 20rpx;">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.checkInDays}}</view>
+      <view class="stat-label">在校天数</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.safeDays}}</view>
+      <view class="stat-label">连续安全</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.monthlyIncidents}}</view>
+      <view class="stat-label">本月事件</view>
+    </view>
+  </view>
+
+  <!-- 快速入口 -->
+  <view class="quick-grid" style="margin-top: 24rpx;">
+    <view class="quick-item" data-path="/pages/mental/index" bindtap="goPage">
+      <view class="quick-icon">🧠</view>
+      <view>心理状态</view>
+    </view>
+    <view class="quick-item" data-path="/pages/records/index?mode=parent&child={{user.childName}}" bindtap="goPage">
+      <view class="quick-icon">📋</view>
+      <view>行为记录</view>
+    </view>
+    <view class="quick-item" data-path="/pages/assessment/index" bindtap="goPage">
+      <view class="quick-icon">🎨</view>
+      <view>心理评估</view>
+    </view>
+  </view>
+
+  <!-- 近期动态 -->
+  <view class="list-card section" style="margin-top: 24rpx;">
+    <view class="section-title small">近期在校动态</view>
+    <view class="event-item" wx:for="{{recentEvents}}" wx:key="time">
+      <view class="event-title">{{item.title}}</view>
+      <view class="event-meta">{{item.time}} · {{item.type}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-nav-item {{activeNav === item.path ? 'active' : ''}}" wx:for="{{navItems}}" wx:key="path" data-path="{{item.path}}" bindtap="switchTab">
+      <view class="bottom-nav-icon">{{item.icon}}</view>
+      <view>{{item.label}}</view>
+    </view>
+  </view>
+</view>

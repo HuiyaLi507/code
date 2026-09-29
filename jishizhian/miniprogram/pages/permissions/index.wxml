@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">权限管理</view>
+    <view class="muted" style="margin-bottom:20rpx">角色与权限配置</view>
+
+    <view wx:for="{{roles}}" wx:key="name" style="background:rgba(6,15,32,0.7);border-radius:16rpx;padding:20rpx;margin-bottom:16rpx;border:1rpx solid rgba(74,192,255,0.1)">
+      <view style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12rpx">
+        <view style="font-weight:600;font-size:30rpx">{{item.name}}</view>
+        <view class="muted" style="font-size:22rpx">{{item.users}}人</view>
+      </view>
+      <view style="display:flex;flex-wrap:wrap;gap:8rpx">
+        <text wx:for="{{item.perms}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

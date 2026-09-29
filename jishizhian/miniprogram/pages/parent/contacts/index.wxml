@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="notify-card section">
+    <view class="section-title">家长通讯录</view>
+    <view class="muted">班级其他家长联系方式，点击可拨打电话</view>
+  </view>
+
+  <view class="panel section">
+    <view class="contact-item" wx:for="{{contacts}}" wx:key="name">
+      <view class="contact-avatar">{{item.name[0]}}</view>
+      <view class="contact-info">
+        <view class="contact-name">{{item.name}}</view>
+        <view class="contact-child">孩子：{{item.child}}</view>
+      </view>
+      <view class="contact-call" data-phone="{{item.phone}}" bindtap="callPhone">📞 {{item.phone}}</view>
+    </view>
+  </view>
+</view>

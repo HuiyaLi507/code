@@ -1,0 +1,82 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">语音情绪识别</view>
+    <view class="muted" style="margin-bottom: 12rpx;">上传分析：录音或上传音频分析情绪 | 实时分析：通过边缘网关实时监测</view>
+  </view>
+
+  <!-- 模式切换 -->
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'upload' ? 'active' : ''}}" data-mode="upload" bindtap="switchMode">📁 上传分析</view>
+    <view class="mode-tab {{mode === 'realtime' ? 'active' : ''}}" data-mode="realtime" bindtap="switchMode">📡 实时分析</view>
+  </view>
+
+  <!-- ======================== 上传分析 ======================== -->
+  <block wx:if="{{mode === 'upload'}}">
+    <view class="panel section">
+      <view class="upload-area {{audioFile ? 'has-file' : ''}}" bindtap="chooseAudio">
+        <view class="upload-icon">🎤</view>
+        <view wx:if="{{!audioFile}}" class="upload-text">点击录音或选择音频</view>
+        <view wx:if="{{audioFile}}" class="upload-text">{{audioFile.name}}</view>
+        <view class="muted">{{audioFile.duration}} · {{audioFile.size}}</view>
+      </view>
+      <!-- 播放器 -->
+      <view class="audio-player" wx:if="{{audioFile}}">
+        <view class="play-btn {{playing ? 'active' : ''}}" bindtap="togglePlay">
+          <text wx:if="{{!playing}}">▶</text>
+          <text wx:if="{{playing}}">⏸</text>
+        </view>
+        <view class="play-info">
+          <view class="play-name">{{audioFile.name}}</view>
+          <view class="play-progress">
+            <view class="play-bar-bg">
+              <view class="play-bar-fill" style="width:{{playPct}}%"></view>
+            </view>
+            <text class="play-time">{{playTime}} / {{audioFile.duration}}</text>
+          </view>
+        </view>
+      </view>
+      <button class="primary-btn submit" loading="{{loading}}" disabled="{{!audioFile}}" bindtap="submit">
+        {{uploading ? '上传中...' : '分析语音'}}
+      </button>
+    </view>
+    <view wx:if="{{result}}" class="result-card section result">
+      <view class="result-title">主情绪：{{result.topEmotion}}</view>
+      <view class="emotion-list">
+        <view wx:for="{{result.emotions}}" wx:key="label" class="emotion-item">
+          <text>{{item.label}}</text>
+          <text>{{item.score}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ======================== 实时分析 ======================== -->
+  <block wx:if="{{mode === 'realtime'}}">
+    <view class="panel section">
+      <view class="section-title">边缘网关状态</view>
+      <view class="gateway-info">
+        <view class="gateway-status-row">
+          <view class="status-dot {{gateway.online ? 'online' : ''}}"></view>
+          <text>{{gateway.online ? '已连接' : '等待网关连接...'}}</text>
+          <text class="muted" style="margin-left:auto;">麦克风: {{gateway.online ? '在线' : '离线'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel section">
+      <view class="section-title">实时情绪监测</view>
+      <view class="realtime-placeholder" wx:if="{{!gateway.online}}">
+        <view class="placeholder-icon">🎤</view>
+        <view class="placeholder-text">边缘网关未连接</view>
+        <view class="muted">连接后将实时显示音频情绪分析结果</view>
+      </view>
+      <view wx:if="{{gateway.online}}" class="realtime-feed">
+        <view class="feed-item" wx:for="{{realtimeLogs}}" wx:key="time">
+          <view class="feed-time">{{item.time}}</view>
+          <view class="feed-cam" style="width:auto;">{{item.source}}</view>
+          <view class="feed-risk" style="color:#53d0ff;">{{item.emotion}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 统计栏 -->
+  <view class="panel section" wx:if="{{!previewCamera}}">
+    <view class="stats-bar">
+      <view class="stat-item">
+        <view class="stat-value">{{stats.online}}</view>
+        <view class="stat-label">在线</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.offline}}</view>
+        <view class="stat-label">离线</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.total}}</view>
+        <view class="stat-label">总计</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.alerts}}</view>
+        <view class="stat-label">告警</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 边缘网关状态 -->
+  <view class="panel section" wx:if="{{!previewCamera && gateway}}">
+    <view class="section-title">边缘网关</view>
+    <view class="gateway-row">
+      <text class="gateway-dot {{gateway.online ? 'online' : ''}}"></text>
+      <text>{{gateway.online ? '已连接' : '离线'}}</text>
+      <text class="muted" style="margin-left:auto;">最后心跳: {{gateway.lastSeen || '无'}}</text>
+    </view>
+    <view class="gateway-row" wx:if="{{gateway.cameraCount}}">
+      <text>📷 接入 {{gateway.cameraCount}} 路摄像头</text>
+      <text class="muted" style="margin-left:16rpx;">NPU 6TOPS · 8核64位</text>
+    </view>
+  </view>
+
+  <!-- 摄像头网格 -->
+  <view class="panel section" wx:if="{{!previewCamera}}">
+    <view class="section-title">摄像头列表</view>
+    <view class="camera-grid">
+      <view
+        class="camera-card"
+        wx:for="{{cameras}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="openPreview"
+      >
+        <view class="camera-preview {{item.online ? 'live' : 'offline'}}">
+          <text>{{item.icon}}</text>
+          <text class="camera-status {{item.online ? 'online' : ''}}">{{item.online ? '在线' : '离线'}}</text>
+        </view>
+        <view class="camera-info">
+          <view class="camera-name">{{item.name}}</view>
+          <view class="camera-location">{{item.location}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全屏预览（选中某个摄像头后展示） -->
+  <view wx:if="{{previewCamera}}" class="preview-overlay" catchtap="closePreview">
+    <view class="preview-container">
+      <text class="preview-time">{{liveTime}}</text>
+      <text class="preview-label">{{previewCamera.name}} - {{previewCamera.location}}</text>
+      <text style="font-size:120rpx">{{previewCamera.icon}}</text>
+    </view>
+    <button class="preview-close" catchtap="closePreview">关闭预览</button>
+  </view>
+</view>

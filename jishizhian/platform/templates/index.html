@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>稷视智安 · 物联网平台</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- 侧边栏遮罩（移动端） -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">稷</div>
+        <div>
+          <div class="brand-text">稷视智安</div>
+          <span class="brand-sub">物联网管理平台</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-section-title">概览</div>
+        <div class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> 仪表盘
+        </div>
+
+        <div class="nav-section-title">设备管理</div>
+        <div class="nav-item" data-page="devices">
+          <span class="nav-icon">📡</span> 设备管理
+        </div>
+        <div class="nav-item" data-page="monitor">
+          <span class="nav-icon">📹</span> 实时监控
+        </div>
+        <div class="nav-item" data-page="monitor-settings">
+          <span class="nav-icon">⚙️</span> 监控设置
+        </div>
+
+        <div class="nav-section-title">告警系统</div>
+        <div class="nav-item" data-page="alarms">
+          <span class="nav-icon">🔔</span> 告警管理
+          <span class="nav-badge" id="alarmBadge">0</span>
+        </div>
+        <div class="nav-item" data-page="videos-new">
+          <span class="nav-icon">📺</span> 录像回放
+        </div>
+
+        <div class="nav-section-title">智能分析</div>
+        <div class="nav-item" data-page="ai-models">
+          <span class="nav-icon">🧠</span> AI 模型
+        </div>
+
+        <div class="nav-section-title">系统</div>
+        <div class="nav-item" data-page="logs">
+          <span class="nav-icon">📋</span> 系统日志
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 顶部栏 -->
+      <header class="topbar">
+        <button class="btn btn-outline btn-sm" id="menuToggle" style="display:none;">☰</button>
+        <div class="topbar-title" id="pageTitle">仪表盘</div>
+        <div class="topbar-info">
+          <span class="status-dot online"></span>
+          <span>运行正常</span>
+          <span id="clock">--:--:--</span>
+        </div>
+      </header>
+
+      <!-- 页面内容区 -->
+      <div class="page-content" id="pageContent">
+        <!-- 各页面由 JS 动态渲染 -->
+        <div class="loading">加载中</div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 模态框 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+      <div class="modal-title" id="modalTitle">标题</div>
+      <div id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/devices.js"></script>
+  <script src="/static/js/monitor.js"></script>
+  <script src="/static/js/alarms.js"></script>
+  <script src="/static/js/ai_models.js"></script>
+  <script src="/static/js/logs.js"></script>
+  <script src="/static/js/monitor_settings.js"></script>
+  <script src="/static/js/local_recordings.js"></script>
+</body>
+</html>

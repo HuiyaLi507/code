@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="panel section">
+    <view class="section-title">统计分析</view>
+    <view class="muted" style="margin-bottom:20rpx">本月校园安全事件统计</view>
+    <view style="display:grid;grid-template-columns:1fr 1fr;gap:16rpx">
+      <view wx:for="{{stats}}" wx:key="label" style="background:rgba(6,15,32,0.7);border-radius:16rpx;padding:24rpx;text-align:center;border:1rpx solid rgba(74,192,255,0.1)">
+        <view style="font-size:44rpx;font-weight:700;color:{{item.color}}">{{item.value}}</view>
+        <view class="muted" style="font-size:24rpx;margin-top:6rpx">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel section">
+    <view class="section-title small">事件类型分布</view>
+    <view wx:for="{{events}}" wx:key="type" style="display:flex;justify-content:space-between;padding:16rpx 0;border-bottom:1rpx solid rgba(151,188,255,0.08)">
+      <view>{{item.type}}</view>
+      <view><text style="color:#4ecfff;font-weight:600">{{item.count}}</text>件 <text style="color:{{item.trend.startsWith('+')?'#ff4d4f':'#00d95a'}};margin-left:12rpx">{{item.trend}}</text></view>
+    </view>
+  </view>
+</view>
